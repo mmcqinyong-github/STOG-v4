@@ -1,0 +1,21 @@
+ADAPT_PRICE_DONE NP block_aligned 29.858 32.11 0.01
+ADAPT_PRICE_DONE NP dense_delayed 26.508 26.626 0.0001
+ADAPT_PRICE_DONE PJM block_aligned 51.213 49.712 0.01
+ADAPT_PRICE_DONE PJM dense_delayed 48.171 47.757 0.001
+ADAPT_PRICE_DONE BE block_aligned 231.411 229.259 0.001
+ADAPT_PRICE_DONE BE dense_delayed 224.784 223.518 0.0001
+ADAPT_PRICE_DONE FR block_aligned 588.929 577.67 0.01
+ADAPT_PRICE_DONE FR dense_delayed 240.942 243.794 0.001
+ADAPT_PRICE_DONE DE block_aligned 140.147 145.189 0.01
+ADAPT_PRICE_DONE DE dense_delayed 126.703 126.381 0.0001
+market      protocol  stride  delay  n_test_origins  ridge_alpha  sgd_lr  frozen_mse  online_mse  relative_change_percent  frozen_mae  online_mae
+    NP block_aligned      24      1             436          0.1  0.0100   29.857894   32.109616                 7.541464    3.122345    3.235718
+    NP dense_delayed       1     24           10446         10.0  0.0001   26.507976   26.625625                 0.443824    2.918605    2.921019
+   PJM block_aligned      24      1             436         10.0  0.0100   51.212851   49.712156                -2.930310    4.708300    4.534158
+   PJM dense_delayed       1     24           10446         10.0  0.0010   48.171362   47.756941                -0.860305    4.606993    4.522414
+    BE block_aligned      24      1             436          0.1  0.0010  231.410828  229.259424                -0.929690    7.076582    6.932110
+    BE dense_delayed       1     24           10446          0.1  0.0001  224.783687  223.517730                -0.563189    6.878471    6.802234
+    FR block_aligned      24      1             436         10.0  0.0100  588.928554  577.669806                -1.911734    7.338879    7.283617
+    FR dense_delayed       1     24           10446         10.0  0.0010  240.941855  243.793787                 1.183660    6.054194    6.026182
+    DE block_aligned      24      1             436          0.1  0.0100  140.146831  145.189281                 3.597976    7.525905    7.570067
+    DE dense_delayed       1     24           10446         10.0  0.0001  126.702542  126.381014                -0.253766    7.186663    7.173594

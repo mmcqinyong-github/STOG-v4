@@ -1,0 +1,105 @@
+note: "version 2" Tectonic command-line interface activated
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+warning: supplement_v4.tex:29: Underfull \hbox (badness 4441) in paragraph at lines 29--29
+warning: supplement_v4.tex:45: Underfull \hbox (badness 2809) in paragraph at lines 44--45
+warning: supplement_v4.tex:103: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: supplement_v4.tex:128: Underfull \hbox (badness 10000) in paragraph at lines 128--128
+warning: supplement_v4.tex:128: Underfull \hbox (badness 10000) in paragraph at lines 128--128
+warning: supplement_v4.tex:128: Underfull \hbox (badness 7595) in paragraph at lines 128--128
+warning: supplement_v4.tex:136: Underfull \vbox (badness 5970) has occurred while \output is active
+warning: supplement_v4.tex:191: Underfull \hbox (badness 10000) in paragraph at lines 191--191
+warning: supplement_v4.tex:191: Underfull \hbox (badness 2608) in paragraph at lines 191--191
+warning: supplement_v4.tex:191: Underfull \hbox (badness 10000) in paragraph at lines 191--191
+warning: supplement_v4.tex:191: Underfull \hbox (badness 10000) in paragraph at lines 191--191
+warning: supplement_v4.tex:195: Underfull \hbox (badness 1194) in paragraph at lines 194--195
+warning: supplement_v4.tex:247: Underfull \hbox (badness 3746) in paragraph at lines 247--247
+warning: supplement_v4.tex:255: Underfull \hbox (badness 1281) in paragraph at lines 254--255
+warning: supplement_v4.tex:257: Underfull \hbox (badness 1584) in paragraph at lines 256--257
+warning: supplement_v4.tex:312: Underfull \hbox (badness 1448) in paragraph at lines 311--312
+warning: supplement_v4.tex:313: Underfull \hbox (badness 10000) in paragraph at lines 312--313
+warning: supplement_v4.tex:315: Underfull \hbox (badness 10000) in paragraph at lines 314--315
+warning: supplement_v4.tex:316: Underfull \hbox (badness 10000) in paragraph at lines 315--316
+warning: supplement_v4.tex:321: Underfull \hbox (badness 10000) in paragraph at lines 320--321
+warning: supplement_v4.tex:322: Underfull \hbox (badness 10000) in paragraph at lines 321--322
+warning: supplement_v4.tex:322: Underfull \hbox (badness 1137) in paragraph at lines 321--322
+warning: supplement_v4.tex:323: Underfull \hbox (badness 2951) in paragraph at lines 322--323
+warning: supplement_v4.tex:324: Underfull \hbox (badness 6157) in paragraph at lines 323--324
+warning: supplement_v4.tex:325: Underfull \hbox (badness 1776) in paragraph at lines 324--325
+warning: supplement_v4.tex:326: Underfull \hbox (badness 10000) in paragraph at lines 325--326
+warning: supplement_v4.tex:327: Underfull \hbox (badness 10000) in paragraph at lines 326--327
+warning: supplement_v4.tex:327: Underfull \hbox (badness 10000) in paragraph at lines 326--327
+warning: supplement_v4.tex:331: Underfull \hbox (badness 1297) in paragraph at lines 330--331
+warning: supplement_v4.tex:331: Underfull \hbox (badness 2142) in paragraph at lines 330--331
+warning: supplement_v4.tex:331: Underfull \hbox (badness 6236) in paragraph at lines 330--331
+note: Rerunning TeX because "supplement_v4.aux" changed ...
+warning: supplement_v4.toc:35: Underfull \hbox (badness 6575) in paragraph at lines 35--35
+warning: supplement_v4.tex:29: Underfull \hbox (badness 4441) in paragraph at lines 29--29
+warning: supplement_v4.tex:45: Underfull \hbox (badness 2809) in paragraph at lines 44--45
+warning: supplement_v4.tex:103: Underfull \vbox (badness 8094) has occurred while \output is active
+warning: supplement_v4.tex:128: Underfull \hbox (badness 10000) in paragraph at lines 128--128
+warning: supplement_v4.tex:128: Underfull \hbox (badness 10000) in paragraph at lines 128--128
+warning: supplement_v4.tex:128: Underfull \hbox (badness 7595) in paragraph at lines 128--128
+warning: supplement_v4.tex:138: Underfull \vbox (badness 2503) has occurred while \output is active
+warning: supplement_v4.tex:191: Underfull \hbox (badness 10000) in paragraph at lines 191--191
+warning: supplement_v4.tex:191: Underfull \hbox (badness 2608) in paragraph at lines 191--191
+warning: supplement_v4.tex:191: Underfull \hbox (badness 10000) in paragraph at lines 191--191
+warning: supplement_v4.tex:191: Underfull \hbox (badness 10000) in paragraph at lines 191--191
+warning: supplement_v4.tex:195: Underfull \hbox (badness 1194) in paragraph at lines 194--195
+warning: supplement_v4.tex:247: Underfull \hbox (badness 3746) in paragraph at lines 247--247
+warning: supplement_v4.tex:255: Underfull \hbox (badness 1281) in paragraph at lines 254--255
+warning: supplement_v4.tex:257: Underfull \hbox (badness 1584) in paragraph at lines 256--257
+warning: supplement_v4.tex:312: Underfull \hbox (badness 1448) in paragraph at lines 311--312
+warning: supplement_v4.tex:313: Underfull \hbox (badness 10000) in paragraph at lines 312--313
+warning: supplement_v4.tex:315: Underfull \hbox (badness 10000) in paragraph at lines 314--315
+warning: supplement_v4.tex:316: Underfull \hbox (badness 10000) in paragraph at lines 315--316
+warning: supplement_v4.tex:321: Underfull \hbox (badness 10000) in paragraph at lines 320--321
+warning: supplement_v4.tex:322: Underfull \hbox (badness 10000) in paragraph at lines 321--322
+warning: supplement_v4.tex:322: Underfull \hbox (badness 1137) in paragraph at lines 321--322
+warning: supplement_v4.tex:323: Underfull \hbox (badness 2951) in paragraph at lines 322--323
+warning: supplement_v4.tex:324: Underfull \hbox (badness 6157) in paragraph at lines 323--324
+warning: supplement_v4.tex:325: Underfull \hbox (badness 1776) in paragraph at lines 324--325
+warning: supplement_v4.tex:326: Underfull \hbox (badness 10000) in paragraph at lines 325--326
+warning: supplement_v4.tex:327: Underfull \hbox (badness 10000) in paragraph at lines 326--327
+warning: supplement_v4.tex:327: Underfull \hbox (badness 10000) in paragraph at lines 326--327
+warning: supplement_v4.tex:331: Underfull \hbox (badness 1297) in paragraph at lines 330--331
+warning: supplement_v4.tex:331: Underfull \hbox (badness 2142) in paragraph at lines 330--331
+warning: supplement_v4.tex:331: Underfull \hbox (badness 6236) in paragraph at lines 330--331
+note: Rerunning TeX because "supplement_v4.aux" changed ...
+warning: supplement_v4.toc:35: Underfull \hbox (badness 6575) in paragraph at lines 35--35
+warning: supplement_v4.tex:29: Underfull \hbox (badness 4441) in paragraph at lines 29--29
+warning: supplement_v4.tex:45: Underfull \hbox (badness 2809) in paragraph at lines 44--45
+warning: supplement_v4.tex:103: Underfull \vbox (badness 8094) has occurred while \output is active
+warning: supplement_v4.tex:128: Underfull \hbox (badness 10000) in paragraph at lines 128--128
+warning: supplement_v4.tex:128: Underfull \hbox (badness 10000) in paragraph at lines 128--128
+warning: supplement_v4.tex:128: Underfull \hbox (badness 7595) in paragraph at lines 128--128
+warning: supplement_v4.tex:138: Underfull \vbox (badness 2503) has occurred while \output is active
+warning: supplement_v4.tex:191: Underfull \hbox (badness 10000) in paragraph at lines 191--191
+warning: supplement_v4.tex:191: Underfull \hbox (badness 2608) in paragraph at lines 191--191
+warning: supplement_v4.tex:191: Underfull \hbox (badness 10000) in paragraph at lines 191--191
+warning: supplement_v4.tex:191: Underfull \hbox (badness 10000) in paragraph at lines 191--191
+warning: supplement_v4.tex:195: Underfull \hbox (badness 1194) in paragraph at lines 194--195
+warning: supplement_v4.tex:247: Underfull \hbox (badness 3746) in paragraph at lines 247--247
+warning: supplement_v4.tex:255: Underfull \hbox (badness 1281) in paragraph at lines 254--255
+warning: supplement_v4.tex:257: Underfull \hbox (badness 1584) in paragraph at lines 256--257
+warning: supplement_v4.tex:312: Underfull \hbox (badness 1448) in paragraph at lines 311--312
+warning: supplement_v4.tex:313: Underfull \hbox (badness 10000) in paragraph at lines 312--313
+warning: supplement_v4.tex:315: Underfull \hbox (badness 10000) in paragraph at lines 314--315
+warning: supplement_v4.tex:316: Underfull \hbox (badness 10000) in paragraph at lines 315--316
+warning: supplement_v4.tex:321: Underfull \hbox (badness 10000) in paragraph at lines 320--321
+warning: supplement_v4.tex:322: Underfull \hbox (badness 10000) in paragraph at lines 321--322
+warning: supplement_v4.tex:322: Underfull \hbox (badness 1137) in paragraph at lines 321--322
+warning: supplement_v4.tex:323: Underfull \hbox (badness 2951) in paragraph at lines 322--323
+warning: supplement_v4.tex:324: Underfull \hbox (badness 6157) in paragraph at lines 323--324
+warning: supplement_v4.tex:325: Underfull \hbox (badness 1776) in paragraph at lines 324--325
+warning: supplement_v4.tex:326: Underfull \hbox (badness 10000) in paragraph at lines 325--326
+warning: supplement_v4.tex:327: Underfull \hbox (badness 10000) in paragraph at lines 326--327
+warning: supplement_v4.tex:327: Underfull \hbox (badness 10000) in paragraph at lines 326--327
+warning: supplement_v4.tex:331: Underfull \hbox (badness 1297) in paragraph at lines 330--331
+warning: supplement_v4.tex:331: Underfull \hbox (badness 2142) in paragraph at lines 330--331
+warning: supplement_v4.tex:331: Underfull \hbox (badness 6236) in paragraph at lines 330--331
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: Writing `build_v4\supplement_v4.pdf` (139.529296875 KiB)
+note: Writing `build_v4\supplement_v4.log` (21.3388671875 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)

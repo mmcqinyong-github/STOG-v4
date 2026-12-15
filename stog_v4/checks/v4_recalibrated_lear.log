@@ -1,0 +1,16 @@
+RECAL_LEAR_DONE NP alpha 10.0
+RECAL_LEAR_DONE PJM alpha 10000.0
+RECAL_LEAR_DONE BE alpha 1.0
+RECAL_LEAR_DONE FR alpha 10000.0
+RECAL_LEAR_DONE DE alpha 10000.0
+market       protocol   alpha  n_test_origins  static_lear_mse  recalibrated_lear_mse  relative_change_percent  static_lear_mae  recalibrated_lear_mae
+    NP          daily    10.0             436        27.603642              27.211838                -1.419392         2.999898               2.968798
+    NP hourly_delayed    10.0           10446        24.866070              24.481202                -1.547763         2.843543               2.806204
+   PJM          daily 10000.0             436        48.604634              47.868709                -1.514104         4.636743               4.580628
+   PJM hourly_delayed 10000.0           10446        47.114953              46.390823                -1.536944         4.549827               4.497188
+    BE          daily     1.0             436       215.720717             219.525608                 1.763804         6.754726               6.798366
+    BE hourly_delayed     1.0           10446       213.688174             207.440441                -2.923762         6.598697               6.522402
+    FR          daily 10000.0             436       257.276772             257.304030                 0.010595         5.931027               5.861768
+    FR hourly_delayed 10000.0           10446       224.809369             223.047729                -0.783615         5.551612               5.470334
+    DE          daily 10000.0             436       132.080863             131.573359                -0.384237         7.428811               7.414331
+    DE hourly_delayed 10000.0           10446       124.765351             123.590512                -0.941639         7.183715               7.149306

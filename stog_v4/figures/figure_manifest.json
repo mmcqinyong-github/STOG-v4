@@ -1,0 +1,19 @@
+{
+  "figures": [
+    "fig1_feedback_timing",
+    "fig2_daily_routing",
+    "fig3_protocol_shift",
+    "fig4_aggregation_diagnostics",
+    "fig5_cross_domain",
+    "fig6_delay_sensitivity",
+    "fig7_adaptation_anchors"
+  ],
+  "formats": [
+    "pdf",
+    "svg",
+    "png"
+  ],
+  "png_dpi": 400,
+  "palette": "Okabe-Ito-derived colour-blind-safe palette",
+  "values_from_result_tables": true
+}

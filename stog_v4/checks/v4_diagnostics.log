@@ -1,0 +1,47 @@
+VALIDATION_DONE 2000
+TAXONOMY_COUNTS {('daily', 'online'): 4, ('daily', 'static'): 21, ('hourly_delayed', 'static'): 25}
+TAXONOMY_OUTPUT_IDENTICAL {'online': 0.0, 'static': 1.0}
+HEDGE_STABILITY_DONE
+ROUTER_PRECONDITION_DONE
+BLOCK_SENS daily NP ASOR_static LEAR
+BLOCK_SENS daily NP ASOR_online ASOR_static
+BLOCK_SENS daily NP FixedShare LEAR
+BLOCK_SENS daily NP Hedge LEAR
+BLOCK_SENS daily PJM ASOR_static LEAR
+BLOCK_SENS daily PJM ASOR_online ASOR_static
+BLOCK_SENS daily PJM FixedShare LEAR
+BLOCK_SENS daily PJM Hedge LEAR
+BLOCK_SENS daily BE ASOR_static LEAR
+BLOCK_SENS daily BE ASOR_online ASOR_static
+BLOCK_SENS daily BE FixedShare LEAR
+BLOCK_SENS daily BE Hedge LEAR
+BLOCK_SENS daily FR ASOR_static LEAR
+BLOCK_SENS daily FR ASOR_online ASOR_static
+BLOCK_SENS daily FR FixedShare LEAR
+BLOCK_SENS daily FR Hedge LEAR
+BLOCK_SENS daily DE ASOR_static LEAR
+BLOCK_SENS daily DE ASOR_online ASOR_static
+BLOCK_SENS daily DE FixedShare LEAR
+BLOCK_SENS daily DE Hedge LEAR
+BLOCK_SENS hourly_delayed NP ASOR_static LEAR
+BLOCK_SENS hourly_delayed NP ASOR_online ASOR_static
+BLOCK_SENS hourly_delayed NP FixedShare LEAR
+BLOCK_SENS hourly_delayed NP Hedge LEAR
+BLOCK_SENS hourly_delayed PJM ASOR_static LEAR
+BLOCK_SENS hourly_delayed PJM ASOR_online ASOR_static
+BLOCK_SENS hourly_delayed PJM FixedShare LEAR
+BLOCK_SENS hourly_delayed PJM Hedge LEAR
+BLOCK_SENS hourly_delayed BE ASOR_static LEAR
+BLOCK_SENS hourly_delayed BE ASOR_online ASOR_static
+BLOCK_SENS hourly_delayed BE FixedShare LEAR
+BLOCK_SENS hourly_delayed BE Hedge LEAR
+BLOCK_SENS hourly_delayed FR ASOR_static LEAR
+BLOCK_SENS hourly_delayed FR ASOR_online ASOR_static
+BLOCK_SENS hourly_delayed FR FixedShare LEAR
+BLOCK_SENS hourly_delayed FR Hedge LEAR
+BLOCK_SENS hourly_delayed DE ASOR_static LEAR
+BLOCK_SENS hourly_delayed DE ASOR_online ASOR_static
+BLOCK_SENS hourly_delayed DE FixedShare LEAR
+BLOCK_SENS hourly_delayed DE Hedge LEAR
+INTERVALS_DONE
+ANCHOR_AUDIT_DONE 210

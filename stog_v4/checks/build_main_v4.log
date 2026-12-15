@@ -1,0 +1,81 @@
+note: "version 2" Tectonic command-line interface activated
+note: Running TeX ...
+Fontconfig error: Cannot load default config file: No such file: (null)
+warning: algorithm.sty:11: 
+Invalid UTF-8 byte or sequence at line 11 replaced by U+FFFD.
+warning: main_v4.tex:72: Underfull \hbox (badness 2608) in paragraph at lines 71--72
+warning: main_v4.tex:82: Underfull \hbox (badness 1629) in paragraph at lines 81--82
+warning: main_v4.tex:82: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main_v4.tex:176: Underfull \hbox (badness 5802) in paragraph at lines 175--176
+warning: main_v4.tex:342: Underfull \hbox (badness 2042) in paragraph at lines 341--342
+warning: main_v4.tex:342: Underfull \hbox (badness 1571) in paragraph at lines 341--342
+warning: main_v4.tex:342: Underfull \hbox (badness 8094) in paragraph at lines 341--342
+warning: main_v4.tex:342: Underfull \hbox (badness 2512) in paragraph at lines 341--342
+warning: main_v4.tex:342: Underfull \hbox (badness 2951) in paragraph at lines 341--342
+warning: main_v4.tex:349: Underfull \hbox (badness 2521) in paragraph at lines 348--349
+warning: results_text_v4:38: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: results_text_v4:42: Underfull \hbox (badness 4378) in paragraph at lines 41--42
+warning: results_text_v4:70: Underfull \hbox (badness 2744) in paragraph at lines 69--70
+warning: results_text_v4:70: Underfull \hbox (badness 3199) in paragraph at lines 69--70
+warning: results_text_v4:70: Underfull \hbox (badness 2809) in paragraph at lines 69--70
+warning: results_text_v4:70: Underfull \hbox (badness 1728) in paragraph at lines 69--70
+warning: results_text_v4:103: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: results_text_v4:105: Underfull \hbox (badness 4621) in paragraph at lines 104--105
+warning: results_text_v4:137: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: results_text_v4:173: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main_v4.tex:381: Underfull \vbox (badness 4108) has occurred while \output is active
+warning: main_v4.tex:399: Underfull \hbox (badness 3323) in paragraph at lines 398--399
+note: Running BibTeX on main_v4.aux ...
+note: Rerunning TeX because bibtex was run ...
+warning: algorithm.sty:11: 
+Invalid UTF-8 byte or sequence at line 11 replaced by U+FFFD.
+warning: main_v4.tex:72: Underfull \hbox (badness 2608) in paragraph at lines 71--72
+warning: main_v4.tex:82: Underfull \hbox (badness 1629) in paragraph at lines 81--82
+warning: main_v4.tex:82: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main_v4.tex:176: Underfull \hbox (badness 5802) in paragraph at lines 175--176
+warning: main_v4.tex:342: Underfull \hbox (badness 2042) in paragraph at lines 341--342
+warning: main_v4.tex:342: Underfull \hbox (badness 1571) in paragraph at lines 341--342
+warning: main_v4.tex:342: Underfull \hbox (badness 8094) in paragraph at lines 341--342
+warning: main_v4.tex:342: Underfull \hbox (badness 2512) in paragraph at lines 341--342
+warning: main_v4.tex:342: Underfull \hbox (badness 2951) in paragraph at lines 341--342
+warning: main_v4.tex:349: Underfull \hbox (badness 2521) in paragraph at lines 348--349
+warning: results_text_v4:38: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: results_text_v4:42: Underfull \hbox (badness 4378) in paragraph at lines 41--42
+warning: results_text_v4:70: Underfull \hbox (badness 2744) in paragraph at lines 69--70
+warning: results_text_v4:70: Underfull \hbox (badness 3199) in paragraph at lines 69--70
+warning: results_text_v4:70: Underfull \hbox (badness 2809) in paragraph at lines 69--70
+warning: results_text_v4:70: Underfull \hbox (badness 1728) in paragraph at lines 69--70
+warning: results_text_v4:103: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: results_text_v4:137: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: results_text_v4:173: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main_v4.tex:381: Underfull \vbox (badness 4108) has occurred while \output is active
+warning: main_v4.tex:399: Underfull \hbox (badness 3323) in paragraph at lines 398--399
+note: Rerunning TeX because "main_v4.aux" changed ...
+warning: algorithm.sty:11: 
+Invalid UTF-8 byte or sequence at line 11 replaced by U+FFFD.
+warning: main_v4.tex:82: Underfull \hbox (badness 1629) in paragraph at lines 81--82
+warning: main_v4.tex:82: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main_v4.tex:176: Underfull \hbox (badness 5802) in paragraph at lines 175--176
+warning: main_v4.tex:342: Underfull \hbox (badness 2042) in paragraph at lines 341--342
+warning: main_v4.tex:342: Underfull \hbox (badness 1571) in paragraph at lines 341--342
+warning: main_v4.tex:342: Underfull \hbox (badness 8094) in paragraph at lines 341--342
+warning: main_v4.tex:342: Underfull \hbox (badness 2512) in paragraph at lines 341--342
+warning: main_v4.tex:342: Underfull \hbox (badness 2951) in paragraph at lines 341--342
+warning: main_v4.tex:349: Underfull \hbox (badness 2521) in paragraph at lines 348--349
+warning: results_text_v4:38: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: results_text_v4:42: Underfull \hbox (badness 4378) in paragraph at lines 41--42
+warning: results_text_v4:70: Underfull \hbox (badness 2744) in paragraph at lines 69--70
+warning: results_text_v4:70: Underfull \hbox (badness 3199) in paragraph at lines 69--70
+warning: results_text_v4:70: Underfull \hbox (badness 2809) in paragraph at lines 69--70
+warning: results_text_v4:70: Underfull \hbox (badness 1728) in paragraph at lines 69--70
+warning: results_text_v4:103: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: results_text_v4:137: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: results_text_v4:173: Underfull \vbox (badness 10000) has occurred while \output is active
+warning: main_v4.tex:381: Underfull \vbox (badness 4108) has occurred while \output is active
+warning: main_v4.tex:399: Underfull \hbox (badness 3323) in paragraph at lines 398--399
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: Writing `build_v4\main_v4.blg` (385 B)
+note: Writing `build_v4\main_v4.log` (21.3349609375 KiB)
+note: Writing `build_v4\main_v4.pdf` (543.826171875 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)

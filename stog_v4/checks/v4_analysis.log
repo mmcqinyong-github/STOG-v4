@@ -1,0 +1,63 @@
+
+=== daily: MSE averaged over five seeds ===
+method      LEAR    B1_any      Mean    Median  Static_TopK  R_corrected_fixedK  ASOR_static  ASOR_online     Hedge  FixedShare  Persistence  TimeFuse_lite    Oracle
+market                                                                                                                                                               
+BE      215.7207  215.7207  332.2093  351.2623     246.1627            220.7855     212.4253     212.4253  213.5649    206.7895     222.2786       257.0448  165.4324
+DE      132.0809  133.2522  184.9475  196.1912     131.3746            128.1501     130.0049     131.0077  132.7135    135.1563     156.3945       188.2324   78.7655
+FR      257.2768  257.2768  344.1980  375.8630     238.5119            233.4748     232.9118     232.9118  260.7504    233.9842     261.7348       323.9993  189.4767
+NP       27.6036   27.6036   96.9275  128.9788      32.3837             28.4885      27.7642      27.7642   27.6107     28.5167      34.9783        56.6177   17.8525
+PJM      48.6046   48.6046   67.0804   77.4020      50.8046             48.4838      46.8295      46.8295   48.9402     53.3082      64.8309        57.2313   27.8894
+
+=== daily: relative MSE to LEAR (%) ===
+method
+ASOR_online            -2.98
+ASOR_static            -3.13
+B1_any                  0.18
+FixedShare              0.42
+Hedge                   0.31
+LEAR                    0.00
+Mean                   83.39
+Median                116.79
+Oracle                -33.60
+Persistence            16.66
+R_corrected_fixedK     -1.38
+Static_TopK             5.63
+TimeFuse_lite          42.09
+
+=== hourly_delayed: MSE averaged over five seeds ===
+method      LEAR    B1_any      Mean    Median  Static_TopK  R_corrected_fixedK  ASOR_static  ASOR_online     Hedge  FixedShare  Persistence  TimeFuse_lite    Oracle
+market                                                                                                                                                               
+BE      213.6882  213.6882  336.6515  355.4766     226.7455            228.1443     216.5123     216.5123  213.3710    205.7916     225.2797       262.9621  166.3876
+DE      124.7654  127.7989  182.8982  194.3743     120.8061            122.1122     124.5098     124.5098  126.2093    138.2440     145.6282       184.0607   77.3082
+FR      224.8094  224.8094  353.8571  379.7222     238.7899            237.5279     232.8074     232.8074  224.9587    249.3346     260.4908       319.6690  186.5799
+NP       24.8661   24.8661   96.9530  129.1587      25.9146             26.6099      25.6595      25.6595   24.9856     31.4568      32.3888        57.0026   16.9122
+PJM      47.1150   47.1150   67.1667   77.0338      44.6115             43.6406      44.3952      44.3952   46.9766     51.3364      57.5164        51.5176   27.0376
+
+=== hourly_delayed: relative MSE to LEAR (%) ===
+method
+ASOR_online             0.42
+ASOR_static             0.42
+B1_any                  0.49
+FixedShare             10.70
+Hedge                   0.25
+LEAR                    0.00
+Mean                   98.80
+Median                134.79
+Oracle                -30.36
+Persistence            18.07
+R_corrected_fixedK      1.99
+Static_TopK             1.61
+TimeFuse_lite          50.27
+
+Diagnostics:
+       protocol market  fixed_share_effective_experts  fixed_share_mean_max_weight  fixed_share_leader_switch_rate  fixed_share_lear_leader_fraction  fixed_share_persistence_agreement  persistence_winner_switch_rate  asor_online_router_weight  asor_static_gate  asor_static_gate_nonzero_fraction
+         daily     NP                         2.1314                       0.8037                          0.0447                            0.8837                             0.4878                          0.6272                     1.0000            0.5037                                1.0
+         daily    PJM                         2.0059                       0.7938                          0.4055                            0.5710                             0.6336                          0.7908                     1.0000            0.6434                                1.0
+         daily     BE                         3.2211                       0.5569                          0.0899                            0.4616                             0.3393                          0.6972                     1.0000            0.5287                                1.0
+         daily     FR                         2.2441                       0.7180                          0.0300                            0.8933                             0.3039                          0.6963                     1.0000            0.7420                                1.0
+         daily     DE                         2.4064                       0.6830                          0.1530                            0.4211                             0.2598                          0.8479                     0.8639            0.7470                                1.0
+hourly_delayed     NP                         3.6470                       0.6273                          0.0381                            0.5300                             0.6288                          0.1623                     1.0000            0.5038                                1.0
+hourly_delayed    PJM                         2.9888                       0.6158                          0.0311                            0.3983                             0.3404                          0.2368                     1.0000            0.6413                                1.0
+hourly_delayed     BE                         2.9808                       0.5807                          0.0079                            0.3496                             0.3516                          0.1883                     1.0000            0.5290                                1.0
+hourly_delayed     FR                         2.1502                       0.7120                          0.0123                            0.3917                             0.3814                          0.1919                     1.0000            0.7413                                1.0
+hourly_delayed     DE                         2.5157                       0.6621                          0.0341                            0.2986                             0.2844                          0.2452                     1.0000            0.7469                                1.0

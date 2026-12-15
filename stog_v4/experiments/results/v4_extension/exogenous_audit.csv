@@ -1,0 +1,6 @@
+market,n_rows,price_column,exogenous_columns,exogenous_names_are_forecasts,name_note,min_gap_rows_between_input_and_target,max_target_rows_inside_input,raw_input_covers_only_origin_and_earlier,future_exogenous_rows_used,window_length,horizon
+NP,52416,OT,Grid load forecast; Wind power forecast,True,,1,0,True,0,168,24
+PJM,52416,OT,System load forecast; Zonal COMED load foecast,True,column label is spelled 'foecast' in the source file,1,0,True,0,168,24
+BE,52416,OT,Generation forecast; System load forecast,True,,1,0,True,0,168,24
+FR,52416,OT,Generation forecast; System load forecast,True,,1,0,True,0,168,24
+DE,52416,OT,Wind power forecast; Ampirion zonal load forecast,True,,1,0,True,0,168,24

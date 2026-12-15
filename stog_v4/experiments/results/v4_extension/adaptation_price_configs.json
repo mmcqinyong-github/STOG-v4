@@ -1,0 +1,92 @@
+[
+  {
+    "market": "NP",
+    "protocol": "block_aligned",
+    "alpha": 0.1,
+    "lr": 0.01,
+    "val_mse_frozen": 4.89966283965781,
+    "val_mse_online": 4.881374966883667,
+    "n_val_origins": 218
+  },
+  {
+    "market": "NP",
+    "protocol": "dense_delayed",
+    "alpha": 10.0,
+    "lr": 0.0001,
+    "val_mse_frozen": 4.995490719668029,
+    "val_mse_online": 4.989447299380986,
+    "n_val_origins": 5222
+  },
+  {
+    "market": "PJM",
+    "protocol": "block_aligned",
+    "alpha": 10.0,
+    "lr": 0.01,
+    "val_mse_frozen": 51.189443899748625,
+    "val_mse_online": 49.882936263475166,
+    "n_val_origins": 218
+  },
+  {
+    "market": "PJM",
+    "protocol": "dense_delayed",
+    "alpha": 10.0,
+    "lr": 0.001,
+    "val_mse_frozen": 45.15101169405896,
+    "val_mse_online": 44.71456659342523,
+    "n_val_origins": 5222
+  },
+  {
+    "market": "BE",
+    "protocol": "block_aligned",
+    "alpha": 0.1,
+    "lr": 0.001,
+    "val_mse_frozen": 552.5764277416453,
+    "val_mse_online": 552.0448811679316,
+    "n_val_origins": 218
+  },
+  {
+    "market": "BE",
+    "protocol": "dense_delayed",
+    "alpha": 0.1,
+    "lr": 0.0001,
+    "val_mse_frozen": 521.89375504759,
+    "val_mse_online": 520.3278090169825,
+    "n_val_origins": 5222
+  },
+  {
+    "market": "FR",
+    "protocol": "block_aligned",
+    "alpha": 10.0,
+    "lr": 0.01,
+    "val_mse_frozen": 59.593332008718164,
+    "val_mse_online": 55.420083814527175,
+    "n_val_origins": 218
+  },
+  {
+    "market": "FR",
+    "protocol": "dense_delayed",
+    "alpha": 10.0,
+    "lr": 0.001,
+    "val_mse_frozen": 54.61077223133538,
+    "val_mse_online": 52.76644167086433,
+    "n_val_origins": 5222
+  },
+  {
+    "market": "DE",
+    "protocol": "block_aligned",
+    "alpha": 0.1,
+    "lr": 0.01,
+    "val_mse_frozen": 37.09844094532101,
+    "val_mse_online": 36.3688964788114,
+    "n_val_origins": 218
+  },
+  {
+    "market": "DE",
+    "protocol": "dense_delayed",
+    "alpha": 10.0,
+    "lr": 0.0001,
+    "val_mse_frozen": 39.041753350964996,
+    "val_mse_online": 38.51932368267744,
+    "n_val_origins": 5222
+  }
+]

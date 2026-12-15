@@ -1,0 +1,414 @@
+% [v4] Manuscript, version 4.
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\bY}{\mathbf{Y}}
+\newcommand{\by}{\mathbf{y}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\bw}{\mathbf{w}}
+\newcommand{\bphi}{\boldsymbol{\phi}}
+\newcommand{\Lear}{\textsc{Lear}}
+\newcommand{\Causal}[1]{\textcolor{black}{#1}}
+
+\begin{document}
+\title{Timing Changes the Winner:\\A Feedback-Causal Evaluation of Adaptive Forecast Mixtures}
+\author{Yong~Qin and~Xuwen~Qin
+\thanks{Yong Qin is with the School of Computer Science, Dongguan University of Technology, Dongguan 523808, China (e-mail: qiny@dgut.edu.cn).}
+\thanks{Xuwen Qin is with The University of Melbourne, Melbourne, VIC 3000, Australia.}}
+\markboth{IEEE Transactions on Neural Networks and Learning Systems}{Qin and Qin: Timing Changes the Winner}
+\maketitle
+
+\begin{abstract}
+\input{abstract_v4}
+\end{abstract}
+
+\begin{IEEEkeywords}
+Delayed feedback, forecast combination, mixture of experts, online learning, time-series forecasting.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{A}{daptive} forecasting systems are usually judged by the errors they make, but not always by the information they were allowed to use. In an $H$-step-ahead problem, a forecast issued at origin $t$ produces a vector of outcomes whose last element arrives only at $t+H$. An online rule that consumes the complete outcome vector at $t+1$ therefore learns from $H-1$ future observations when origins advance at the base sampling rate. The distinction affects the feedback sequence, the attainable comparator, and sometimes which method wins, especially for adaptive mixtures whose weights depend on realized losses.
+
+Recent work has made rapid progress on online forecasting under concept drift. Online ensembling, fast--slow adaptation, context-conditioned updates, and mixtures of offline and online experts offer mechanisms for responding to new observations~\cite{zhang2023onenet,pham2023fsnet,chen2024solid,zhao2025mooe}. More recent studies explicitly recognize delayed labels and propose leakage-free or drift-aware adaptation~\cite{lau2025dsof,zhao2025proceed,li2026padre,hong2026dyname}. In parallel, sample-adaptive fusion methods weight forecasters according to the current input instead of relying on average accuracy~\cite{liu2025timefuse,zhu2026dynamictmoe}. These developments leave a narrower but fundamental question unresolved: holding the expert forecasts and the prediction task fixed, what can be attributed to input-conditional routing, what can be attributed to feedback-based aggregation, and what disappears when label timing is made deployable?
+
+We study that question in a controlled heterogeneous-expert testbed. The testbed contains 21 forecasters, including linear, frequency-domain, attention, convolutional, state-space, decomposition, graph, hybrid, periodic, and statistical models. It uses five day-ahead electricity-price series from an open benchmark~\cite{lago2021forecasting,weron2014electricity}. Electricity prices are a demanding stress case: spikes, seasonal structure, and regime changes expose both unstable experts and overreactive combiners. Every compared combination rule receives exactly the same cached forecasts, following the controlled-comparison logic advocated by unified forecasting benchmarks~\cite{qiu2024tfb}. Base models remain frozen during the online period so that adaptation of the mixture is not confounded with adaptation of the experts. Because one benchmark cannot establish domain-level generality, both protocols are repeated on three non-price series with a smaller seven-expert pool.
+
+The investigation began with a conventional prequential evaluation at hourly rolling origins. A timing audit showed that this evaluation consumed each complete 24-hour label vector at the next hourly origin, giving the update access to 23 labels that had not arrived. Those numbers were discarded as evidence about deployment, and two feedback-causal protocols were fixed before recomputation. The primary protocol uses nonoverlapping daily forecast origins and one-origin delayed feedback; the sensitivity protocol keeps hourly origins but delays each complete label block by 24 origins. We use the term feedback-causal in the information-set sense of Definition~\ref{def:causal}, not in the sense of causal identification. All model and hyperparameter choices use validation data under the same timing constraint, and perturbation tests on current and future labels confirm that predictions do not change when an unavailable target is altered.
+
+The two protocols differ in origin spacing, target overlap, and delay at once. To separate the delay component, we add a delay scan that keeps daily nonoverlapping origins fixed and varies only the age $d$ of the latest admissible label block. We also add a validation-sensitivity analysis, a daily-recalibrated LEAR comparator, an audit of exogenous-input availability, block-length and seed-dispersion checks, and anchor-selection audits for the non-price series. These additions test the robustness of the main comparison rather than extend the estimator.
+
+These constraints shape the design. Routing and aggregation use different information streams and are evaluated on identical forecasts. Since an online update may help or hurt, the comparison includes static selection, a no-update anchor, and last-winner persistence. Any regret claim is tied to the loss, timing, and comparator actually implemented; a bound for bounded transformed losses against a static expert says nothing about raw MSE, tracking, or switching comparators.
+
+Contributions here are methodological and empirical.
+\begin{enumerate}[leftmargin=1.6em]
+\item We formalize feedback-causal routing and aggregation for multi-horizon forecasting with an information filtration that separates issued forecasts from completely observed label blocks, and we characterize the cadence triple (origin spacing, delay, target overlap). Two deployable protocols, a fixed-cadence delay scan, and perturbation tests provide a reproducible audit for rolling-origin implementations, including an audit of exogenous-input availability.
+\item We compare a feature-conditional sparse router, validation-selected static combinations, exponentially weighted aggregation, Fixed Share, last-winner persistence, and an ex-post best-single-expert reference on the same frozen forecasts~\cite{herbster1998tracking,cesa2006prediction}. The comparison is supplemented by validation-power diagnostics, block-length and seed-dispersion checks, a daily-recalibrated LEAR anchor, a cross-domain replication, and parameter-adaptation diagnostics with linear backbones on both price and non-price series.
+\item We give a Lean~4 proof of a static-expert regret bound for exponential weights with arbitrary positive priors under losses in $[0,1]$, with an axiom audit, and we delimit its consequences: a surrogate-loss gap shows how a bounded-loss guarantee translates to raw squared error only under an explicit loss-ceiling condition, and a drift decomposition shows why arrival-order reindexing does not by itself cover deployed regret.
+\end{enumerate}
+
+Methodologically, the paper offers a protocol suite for stating what an adaptive forecaster may know at each origin and for keeping theoretical claims inside their verified scope. In practice, it suggests validating the combination policy under the deployment cadence, retaining a no-update baseline, reporting static and recency-only comparators before adding adaptivity, and checking whether validation feedback is informative enough for an update rule to be selected at all.
+
+Sections~II--X cover related work, formulation, mechanisms, the formal guarantee, experimental design, results, discussion, limitations, and conclusions. Detailed proofs, model provenance, hyperparameter grids, and complete tables appear in the Supplementary Information. TimeFuse, Dynamic TMoE, DynaME, PADRE, DSOF, PROCEED, and MOOE enter as mechanism-level comparators; their official implementations were not run~\cite{liu2025timefuse,zhu2026dynamictmoe,hong2026dyname,li2026padre,lau2025dsof,zhao2025proceed,zhao2025mooe}.
+
+\section{Related Work}
+\subsection{Conditional Forecast Selection and Fusion}
+Forecast combinations range from static weighting to context-dependent model averaging. FFORMA learns combination weights from series features and is a direct antecedent of feature-based forecast fusion~\cite{montero2020fforma}. Continuous dynamical combination provides an earlier neural-network example of adapting short- and long-term forecast contributions in nonstationary environments~\cite{salazar2014continuous}. TimeFuse uses meta-features and a learned fusor to assign sample-level weights across heterogeneous forecasters~\cite{liu2025timefuse}. Dynamic TMoE instead evolves the expert pool, detects shifts, and carries temporal routing state~\cite{zhu2026dynamictmoe}. Stacked deep ensembles combine randomized learners through residual blocks~\cite{gao2025stacked}; their members are trained jointly for fusion, whereas the present pool is aggregated after training under a shared feedback constraint. These methods establish the value of conditional fusion, but they do not make every routing mechanism interchangeable: feature-conditioned weights, temporal-memory gates, expert-pool evolution, and joint training encode different assumptions.
+
+Our router belongs to the first family. It predicts relative expert losses from five window statistics, adds a validation-derived expert prior, and fuses a sparse subset. A lightweight linear-softmax arm inspired by one component of TimeFuse is also evaluated as TimeFuse-lite, without claiming to reproduce the full system. The comparison keeps the data, forecast pool, and budget fixed across mechanisms.
+
+\subsection{Online Forecasting Under Distribution Shift}
+FSNet addresses online forecasting with interacting fast and slow adaptation pathways~\cite{pham2023fsnet}. OneNet performs online ensembling across forecasting models~\cite{zhang2023onenet}, while SOLID selects contextually relevant examples for adaptation~\cite{chen2024solid}. MOOE combines offline and online experts and analyzes regret under nonstationarity~\cite{zhao2025mooe}. Temporal conditional variational autoencoders model changing conditional distributions for multivariate forecasting~\cite{he2025distributional}, and probabilistic graphical models have been used to capture intraseries and interseries transitional shifts~\cite{he2025robust}. These approaches generally adapt representations, model parameters, expert sets, or combinations of these objects. We freeze the base predictors and change only their mixture. The restriction narrows generality but makes the aggregation effect identifiable.
+
+DynaME distinguishes recurring and emergent drift and combines periodic specialists with a general expert~\cite{hong2026dyname}. Its results motivate our inclusion of a stable anchor and a no-update option, but the algorithms are not equivalent. Similarly, Dynamic TMoE's evolving expert pool is outside our frozen-pool estimand~\cite{zhu2026dynamictmoe}. The relevant question here is whether a given combination mechanism improves on simple alternatives when all systems see the same expert outputs.
+
+\subsection{Feedback Delay and Information Leakage}
+DSOF separates fast and slow information streams while avoiding updates on unavailable ground truth~\cite{lau2025dsof}. PROCEED estimates and compensates for drift between the most recent usable labels and the current input~\cite{zhao2025proceed}. PADRE treats delayed residuals as evidence about latent drift and modulates updates according to contextual and retrieved drift patterns~\cite{li2026padre}. DynaME likewise updates only after complete outcomes arrive~\cite{hong2026dyname}. Correct timing is thus a property of the learning algorithm as well as of the train/test split.
+
+We address a complementary measurement problem. Even when no base learner is retrained, an online combiner can leak future outcomes through its weight update. The common sequence ``predict origin $t$, update with the entire target at $t$, predict origin $t+1$'' is causal only when the full target has arrived by $t+1$. With hourly origins and a 24-hour horizon, it is not. Our hourly protocol therefore updates at origin $t$ with origin $t-H$, while the daily protocol updates with the preceding nonoverlapping day. Both rules are evaluated on identical cached expert forecasts.
+
+\subsection{Forecast-Comparison Protocols and Inference}
+Evaluation protocols are part of the object being compared. Strict prequential evaluation updates only after the complete target is available, and forecast-comparison tests such as the Diebold--Mariano statistic and the reality check operate on loss differences from a fixed evaluation sample~\cite{diebold1995comparing,white2000reality,hansen2005test}. Those tools assume that the loss sequence being tested is the one actually produced by the deployed rule. When origins overlap and labels arrive with a lag, the dependence structure of the loss differences changes and the set of admissible comparators narrows. We therefore use paired moving-block bootstrap intervals on the per-origin loss differences~\cite{politis1994stationary}, and we control family-wise error on the pre-specified primary family with the Holm procedure while labelling remaining contrasts as exploratory~\cite{romano2005stepwise}. The protocol ledger, not the significance label, fixes which number refers to which deployment.
+
+\subsection{Prediction With Expert Advice}
+Exponential weighting has static-comparator guarantees under bounded losses~\cite{freund1997decision,cesa2006prediction}. Fixed Share adds probability mass sharing to track a sequence of experts~\cite{herbster1998tracking}. These guarantees are often invoked as general support for online forecast fusion, but the theoretical object can diverge from the implementation in at least three ways: squared error may be unbounded, the comparator may switch, and label arrival may be delayed. Our formal analysis is narrow by design: it verifies one static-expert bound for an explicitly bounded loss sequence, and we use that statement to delimit the empirical claims.
+
+\section{Feedback-Causal Forecast Mixtures}
+\subsection{Notation and Information Constraint}
+Let $\bx_t\in\R^{L\times C}$ denote the context available at forecast origin $t$, and let $\by_t=(y_{t+1},\ldots,y_{t+H})\in\R^H$ be the $H$-step outcome vector. Expert $i\in\{1,\ldots,E\}$ issues $\widehat\by_{t,i}=f_i(\bx_t)\in\R^H$. A mixture has weights $\bw_t\in\Delta^{E-1}$ and prediction
+\begin{equation}
+\widehat\by_t=\sum_{i=1}^{E}w_{t,i}\widehat\by_{t,i},\qquad
+\sum_i w_{t,i}=1,\quad w_{t,i}\geq0.
+\label{eq:mixture}
+\end{equation}
+
+Let $\cF_t$ contain all contexts and outcomes physically available immediately before the forecast at $t$. For equally spaced origins separated by $\Delta$ base observations, a complete label block issued at origin $s$ finishes at physical time $s\Delta+H$ and can enter $\cF_t$ only when $s\Delta+H\leq t\Delta$. Equivalently, in origin-index units, the usable blocks satisfy $s\leq t-d$ with $d=\lceil H/\Delta\rceil$.
+
+\begin{definition}[Feedback-causal mixture]
+A mixture rule is feedback causal if $\bw_t$ is $\cF_t$-measurable for every $t$. In particular, it cannot depend on $\by_s$ for any $s>t-d$, on the current target $\by_t$, or on future expert losses. Validation-selected hyperparameters are fixed before the online test segment.
+\label{def:causal}
+\end{definition}
+
+\begin{definition}[Feedback cadence]
+A feedback cadence is the triple $\mathcal C=(\Delta,d,o)$, where $\Delta$ is the spacing between consecutive origins in base steps, $d\geq\lceil H/\Delta\rceil$ is the update lag in origins at which a complete $H$-step target block is eligible for an update (the minimal value is $\lceil H/\Delta\rceil$), and $o=\max(0,1-\Delta/H)$ is the fraction of target hours shared by consecutive blocks. The primary daily cadence is $\mathcal C_{\mathrm{daily}}=(24,1,0)$ and the hourly-delayed cadence is $\mathcal C_{\mathrm{hourly}}=(1,24,23/24)$.\label{def:cadence}
+\end{definition}
+
+The two cadences in Definition~\ref{def:cadence} differ in all three coordinates. Their direct contrast is therefore a contrast of deployment schedules, and Section~VI-E adds a scan that holds $(\Delta,o)=(24,0)$ fixed while increasing the update lag $d$ above its minimum of one. Throughout, ``timing'' refers to this cadence triple rather than to the scalar delay alone.
+
+The raw per-origin loss and its scaled form are
+\begin{equation}
+\ell^{\mathrm{raw}}_{t,i}=\frac{1}{H}\left\|\widehat\by_{t,i}-\by_t\right\|_2^2,
+\qquad
+\ell_{t,i}=\ell^{\mathrm{raw}}_{t,i}/c,
+\label{eq:loss}
+\end{equation}
+where $c>0$ is computed from validation errors only. Scaling changes the learning-rate unit but does not determine causality. For the two-expert anchored variant, we also use the bounded transform $b_{t,i}=\ell^{\mathrm{raw}}_{t,i}/(\ell^{\mathrm{raw}}_{t,i}+c)$, which lies in $[0,1)$.
+
+At origin $t$, an online combiner first forms $\bw_t$ from previously arrived blocks $\cA_t=\{s:s\leq t-d\}$, then issues $\widehat\by_t$. Only afterward does the next complete outcome become eligible for a later update. This ordering is implemented explicitly in Algorithm~\ref{alg:causal}. The first $d$ test origins of Algorithm~\ref{alg:causal} use uniform weights, so no test target initializes the all-expert learners; the two-expert variant in Section~IV-C instead starts from its selected initial weight.
+
+\begin{algorithm}[t]
+\caption{Feedback-Causal Aggregation}
+\label{alg:causal}
+\begin{algorithmic}[1]
+\Require Cached expert forecasts $\{\widehat\by_{t,i}\}$, delay $d\geq1$, validation-derived $c>0$, rate $\eta$, share $\alpha$
+\State $\bw_0\gets(1/E,\ldots,1/E)$
+\For{$t=0,\ldots,T-1$}
+  \If{$t-d\geq0$}
+    \State $s\gets t-d$
+    \State $q_i\propto w_{t-1,i}\exp(-\eta\ell_{s,i})$\Comment{arrived block only}
+  \Else
+    \State $q_i\gets1/E$\Comment{no test labels in warmup}
+  \EndIf
+  \State $\bw_t\gets(1-\alpha)\mathbf q+\alpha\mathbf1/E$
+  \State Issue $\widehat\by_t\gets\sum_iw_{t,i}\widehat\by_{t,i}$\Comment{before any new update}
+  \State Save forecasts and diagnostics
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Two Evaluation Geometries}
+The primary protocol sets $\Delta=H=24$ hours. Daily origins do not overlap in their target blocks, and $d=1$: at day $t$, the complete preceding day's outcome is usable. There are 436 test origins per market. The sensitivity protocol sets $\Delta=1$ hour and $d=24$. It retains 10{,}446 hourly test origins, but every update uses the label block issued 24 origins earlier. The latter preserves the rolling forecasting workload at the price of strongly overlapping outcomes. Neither protocol permits the abstract one-hour prequential update used in the discarded evaluation. Fig.~\ref{fig:feedback-timing} summarizes the three timing geometries.
+
+A third geometry, used only as a diagnostic, keeps the daily nonoverlapping origins and one-origin cadence fixed while withholding feedback: at origin $t$ an update may use only blocks $\{s:s\leq t-d\}$ for $d\in\{1,2,3,5,7,14,24\}$. Because $\Delta$ and overlap do not change, the difference between delay levels isolates the age of admissible feedback from origin spacing. The scale and hyperparameters are re-selected on validation origins under the same $d$, so the scan measures the accuracy cost of older feedback under honest tuning, not the effect of freezing one tuned rule. This scan changes no primary endpoint.
+
+These protocols answer different questions. Daily origins estimate the accuracy of a day-ahead deployment with complete previous-day feedback. Hourly delayed origins test whether conclusions persist when forecasts must be revised every hour under a full-day feedback delay. The delay scan asks how much of the hourly comparison is attributable to feedback age alone. The daily protocol is primary; the other two analyses are sensitivity and mechanism diagnostics.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig1_feedback_timing.pdf}
+\caption{Feedback timing for a 24-hour forecast horizon. (a) Updating at the next hourly origin with the complete target from origin $t$ uses 23 unavailable labels. (b) Daily origins permit the previous nonoverlapping target block at the next origin. (c) Hourly origins remain deployable when the update is restricted to the target block issued 24 origins earlier. Rectangles denote target blocks, not label availability before their right endpoints.}
+\label{fig:feedback-timing}
+\end{figure*}
+
+\section{Combination Mechanisms}
+\subsection{Frozen Heterogeneous Expert Pool}
+The pool contains 19 neural or hybrid experts and two statistical forecasters. It covers linear models, Fourier learners, attention models, convolution, state-space recurrence, decomposition, basis expansion, graph relations, periodic modeling, and robust-moment hybrids~\cite{zeng2023transformers,xu2024fits,nie2023patchtst,liu2024itransformer,wu2021autoformer,yi2023frets,lin2024cyclenet,olivares2023nbeatsx}. LEAR is a LASSO-estimated linear autoregression~\cite{uniejewski2018efficient}; MSTL is a multiple-seasonal decomposition baseline~\cite{bandara2025mstl}. The complete identifiers and provenance are listed in the supplement.
+
+All experts use a 168-hour input and a 24-hour output with the same chronological partition and normalization. Neural experts share the original training budget; the present study does not retrain them. LEAR uses 168 price lags and calendar indicators, with its regularization chosen on validation data. Keeping the cached forecasts fixed makes every downstream comparison exactly paired by origin and seed.
+
+\subsection{Feature-Conditional Sparse Routing}
+Five current-window features drive the router: log-periodogram slope, the condition number of a 12-lag Toeplitz autocorrelation matrix, excess kurtosis, a bimodality-based regime-overlap proxy, and energy around the 24-hour seasonal frequency. They are statistics of the current input, not measurements of future errors. Each feature is standardized using training-window moments. For expert $i$, a histogram gradient-boosted regressor predicts the window-centered log training error
+\begin{equation}
+r_{t,i}=\log(e_{t,i}+10^{-8})-\frac1E\sum_{j=1}^{E}\log(e_{t,j}+10^{-8}),
+\end{equation}
+where $e_{t,i}$ is the training-window MSE of expert $i$. Centering removes a large component of window difficulty and asks the learner to model relative expert error. At most 20{,}000 training windows are sampled, and each of the 21 regressors is limited to 120 boosting iterations, depth six, and learning rate 0.08.
+
+Let $\widehat r_{t,i}$ be the predicted relative error and let $z_i$ be the $z$-scored log validation MSE of expert $i$. The routing score is
+\begin{equation}
+s_{t,i}=\widehat r_{t,i}+\lambda z_i.
+\end{equation}
+For a fixed-$K$ router, the $K$ smallest scores receive weights
+\begin{equation}
+w_{t,i}=\frac{\exp(-s_{t,i}/\tau)}{\sum_{j\in\mathcal T_t(K)}\exp(-s_{t,j}/\tau)}
+\mathbf1\{i\in\mathcal T_t(K)\},
+\label{eq:sparse}
+\end{equation}
+where $\mathcal T_t(K)$ indexes the $K$ experts with smallest scores at origin $t$. The anchored variant mixes this router with the best validation expert $a$:
+\begin{align}
+g_t&=A\,\operatorname{sigmoid}\!\left(\frac{s_{t,a}-\min_i s_{t,i}-\delta}{0.5}\right),\nonumber\\
+\widehat\by^{\,\mathrm{ASOR}}_t&=(1-g_t)\widehat\by_{t,a}+g_t\sum_iw_{t,i}\widehat\by_{t,i}.
+\label{eq:anchor}
+\end{align}
+Here $A=0$ keeps the anchor as an explicit candidate, so validation can reject routing. All of $\lambda,K,\tau,A,\delta$ are selected on validation predictions for the anchored router. The stand-alone fixed-$K$ router reported in the tables sets $K=3$ and $\tau=1$, and selects only $\lambda$ on validation. ASOR abbreviates the anchored sparse-output router.
+
+\subsection{Delayed Exponential Weighting and Fixed Share}
+At an origin with a newly arrived block $s=t-d$, exponential weighting forms
+\begin{equation}
+q_{t,i}=\frac{w_{t-1,i}\exp(-\eta\ell_{s,i})}
+{\sum_j w_{t-1,j}\exp(-\eta\ell_{s,j})}.
+\label{eq:hedge}
+\end{equation}
+Hedge sets $\bw_t=\mathbf q_t$. Fixed Share applies
+\begin{equation}
+w_{t,i}=(1-\alpha)q_{t,i}+\alpha/E,
+\qquad 0\leq\alpha\leq1.
+\label{eq:share}
+\end{equation}
+If no block has arrived, both all-expert rules use the uniform prior. We select $\eta\in\{0.1,1,10,100\}$ independently for Hedge ($\alpha=0$) and Fixed Share ($\alpha\in\{0.01,0.1\}$) by validation MSE under the same $d$. The scale $c$ is the median per-origin validation MSE of the anchor, i.e., the best validation expert, computed separately for each protocol and market--seed unit.
+
+A second online variant mixes only the static ASOR output $\widehat\by^{\,\mathrm{ASOR}}_t$ and its anchor $\widehat\by_{t,a}$. Let $v_t$ be the weight on the static output before issuing the forecast at origin $t$, initialized at $v_0\in\{0.25,0.5,0.75,1\}$. With $s=t-d$ and bounded losses $b_{s,a}$, $b_{s,\mathrm r}$ computed as in Section~III-A for the anchor and the static router, respectively, the weight evolves as
+\begin{equation}
+v_t=\frac{v_{t-1}e^{-\eta_b b_{s,\mathrm r}}}
+{v_{t-1}e^{-\eta_b b_{s,\mathrm r}}+(1-v_{t-1})e^{-\eta_b b_{s,\mathrm a}}},
+\label{eq:anchor-online-weight}
+\end{equation}
+and the issued forecast is
+\begin{equation}
+\widehat\by^{\,\mathrm{ASOR+}}_t=(1-v_t)\widehat\by_{t,a}+v_t\widehat\by^{\,\mathrm{ASOR}}_t.
+\label{eq:anchor-online}
+\end{equation}
+During the first $d$ origins we set $v_t=v_0$. We select $\eta_b\in\{0,1,5,10,20\}$ and $v_0$ on validation MSE. Setting $v_0=1$ recovers the unmodified static router, and setting $\eta_b=0$ freezes the initial blend; thus validation can reject the online stage. This arm measures whether feedback adds value after contextual routing.
+
+\subsection{Simple and Static Comparators}
+We include the uniform mean and median, LEAR, the best validation expert, and an equal-weight average of the $K$ best validation experts for $K\in\{1,2,3,5,10,21\}$. Persistence selects the expert with lowest loss on the most recently arrived block and averages all experts during warmup. It tests whether a recency-only choice explains the performance of more elaborate online weights. The ex-post best-single-expert reference attains the minimum per-origin loss $\min_i\ell^{\mathrm{raw}}_{t,i}$ and is labelled Oracle in the tables. Because a convex combination can have lower squared error than every member through error cancellation, this quantity is a reference for selection, not a lower bound for mixtures; Section~VIII treats it descriptively. TimeFuse-lite is a previously fitted linear-softmax output-fusion arm retained as a partial reference only; it is not the complete TimeFuse system, was not selected as a competitive baseline, and is excluded from the count of implementable aggregation rules in the primary tables~\cite{liu2025timefuse}.
+
+The two exogenous channels in the price data are day-ahead system load and generation/wind forecasts. The inherited pipeline places them in the input window that ends at the forecast origin, so their values at the origin are historical forecasts, not future realizations. The supplement records the column labels and verifies the window layout; Section~VI-D describes the check.
+
+The comparator set tests heterogeneity (mean, median), validation ranking (static Top-$K$), recency (persistence), and probability sharing. A mechanism stays in the discussion only when its result addresses the corresponding comparison.
+
+\section{Scope of the Formal Guarantee}
+\subsection{Why the Guarantee Is Formalized}
+The inequality formalized here is not new; it is the classical static-comparator bound for exponential weights~\cite{freund1997decision,cesa2006prediction}. Our purpose in machine-checking it is narrower and, for the present argument, more useful: to fix a boundary between statements that have been verified line by line and interpretations that merely accompany them. Pipelines assembled from learned experts, cached forecasts, and delayed labels accumulate implicit claims about losses, comparators, and information timing. A formal artifact that states one such claim exactly, and that records the axioms it depends on, makes the remaining interpretive steps visible. The empirical sections are then read against this boundary rather than as support for a general theory of online forecasting.
+
+\subsection{A Static-Comparator Bound}
+For the formal statement, consider a general sequence of losses $u_{t,i}\in[0,1]$ revealed after the forecast at round $t$ and available for the update that determines round $t+1$. Let $\pi_{0,i}>0$ and $\sum_i\pi_{0,i}=1$. Define
+\begin{equation}
+\pi_{t,i}=\frac{\pi_{0,i}\exp(-\eta\sum_{s<t}u_{s,i})}
+{\sum_j\pi_{0,j}\exp(-\eta\sum_{s<t}u_{s,j})}.
+\label{eq:posterior}
+\end{equation}
+
+\begin{lemma}[One-step potential inequality]
+For $\eta>0$ and any posterior $\boldsymbol{\pi}_t$ in \eqref{eq:posterior},
+\begin{equation}
+\sum_i\pi_{t,i}u_{t,i}
+\leq-\frac1\eta\log\!\left(\sum_i\pi_{t,i}e^{-\eta u_{t,i}}\right)+\eta.
+\label{eq:onestep}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $x\geq0$, $e^{-x}\leq1-x+x^2$. Since $0\leq u_{t,i}\leq1$ and weights sum to one,
+\begin{equation*}
+\sum_i\pi_{t,i}e^{-\eta u_{t,i}}
+\leq1-\eta\sum_i\pi_{t,i}u_{t,i}+\eta^2.
+\end{equation*}
+Taking logarithms and using $\log z\leq z-1$ yields \eqref{eq:onestep}. The Lean~4 proof covers the nonnegative exponential majorant, positivity, normalization, and logarithm step using the standard axioms.
+\end{proof}
+
+\begin{theorem}[Static-expert regret]
+For every expert $j$ and any number of rounds $T$,
+\begin{equation}
+\sum_{t=0}^{T-1}\sum_i\pi_{t,i}u_{t,i}
+\leq\sum_{t=0}^{T-1}u_{t,j}
++\frac{-\log\pi_{0,j}}{\eta}+T\eta.
+\label{eq:regret}
+\end{equation}
+With a uniform prior over $E$ experts, $-\log\pi_{0,j}=\log E$.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:posterior}, $\sum_i\pi_{t,i}e^{-\eta u_{t,i}}=Z_{t+1}/Z_t$, where $Z_t=\sum_i\pi_{0,i}\exp(-\eta\sum_{s<t}u_{s,i})$. Applying Lemma~1 at each round and telescoping the logarithmic potential,
+\begin{equation*}
+\sum_{t=0}^{T-1}\sum_i\pi_{t,i}u_{t,i}
+\le-\frac{\log Z_T-\log Z_0}{\eta}+T\eta.
+\end{equation*}
+Since $Z_0=1$ and $Z_T\geq\pi_{0,j}\exp(-\eta\sum_{t<T}u_{t,j})$, taking logarithms and rearranging yields \eqref{eq:regret}.
+\end{proof}
+
+The Lean~4 source proves the exponential majorant, one-step bound, posterior normalization, general-prior theorem, and uniform-prior specialization. Its five audited declarations depend only on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; no \texttt{sorryAx} is present. The supplementary proof notes that the elementary majorant $e^{-x}\le1-x+x^2$ could be sharpened to $1-x+x^2/2$ at the cost of carrying a factor $1/2$ on the $T\eta$ term; we use the version that matches the compiled development.
+
+\subsection{Surrogate-Loss Gap}
+Theorem~1 controls losses in $[0,1]$. The anchored two-expert update uses the transformed loss $b(\ell)=\ell/(\ell+c)$ with $\ell\ge0$ and a validation-derived $c>0$. Because $b$ is increasing, it preserves the ordering of two experts at a single origin. It does not preserve gaps across origins, and the cumulative-loss minimizer can differ between the raw and transformed scales.
+
+\begin{proposition}[Surrogate gap]
+\label{prop:surrogate}
+Suppose $b(\ell_{t,i})\le B<1$ for every round $t$ and expert $i$. Then for any two experts $i,j$ and any horizon $T$,
+\begin{equation}
+\sum_{t=0}^{T-1}\bigl(\ell_{t,i}-\ell_{t,j}\bigr)
+\le \frac{c}{(1-B)^2}
+\sum_{t=0}^{T-1}\bigl(b(\ell_{t,i})-b(\ell_{t,j})\bigr).
+\label{eq:surrogate}
+\end{equation}
+\end{proposition}
+\begin{proof}
+On $[0,B]$, the inverse map $f(b)=cb/(1-b)$ satisfies $f(0)=0$ and has derivative $c/(1-b)^2\le c/(1-B)^2$. Applying the mean-value inequality to $\ell_{t,i}=f(b(\ell_{t,i}))$ and $\ell_{t,j}=f(b(\ell_{t,j}))$ and summing over $t$ gives \eqref{eq:surrogate}.
+\end{proof}
+
+Two consequences matter empirically. The ceiling comes first: a regret bound on $b$ translates to a raw-loss bound only under $\ell\le cB/(1-B)$, and the constant degenerates as $B\to1$. When typical losses are at or above $c$, the transformed losses cluster near one and the weights move by very little; writing $\ell\gg c$ gives $b(\ell)\approx1-c/\ell$, so a difference $\ell_i-\ell_j$ becomes $b_i-b_j\approx c(\ell_i-\ell_j)/(\ell_i\ell_j)$ and the update signal shrinks like $1/\ell^2$. Away from saturation, however, exponential weights respond to differences of cumulative transformed loss, so the static expert that minimizes transformed cumulative loss need not minimize raw cumulative MSE. Minimizing regret in $b$ is therefore not equivalent to minimizing regret in raw MSE. The validation-sensitivity analysis of Section~VII-B checks the practical side of this gap by asking whether the validation criterion varies enough with the learning rate for an update to be selected.
+
+\subsection{Deployed Regret and Arrival-Indexed Regret}
+The filtration definition also leaves a second gap. Write $w_t$ for the weights used to forecast block $t$ in a deployed protocol with lag $d$; they depend on losses through block $t-d$. The theorem describes an arrival-indexed recursion $\widehat w_t$ whose weights for block $t$ depend on losses through $t-1$. Reindexing losses by arrival order therefore does not turn $w_t$ into $\widehat w_t$.
+
+\begin{proposition}[Deployed-to-arrival gap]
+\label{prop:deployed}
+Let $\ell_t(w)$ be an $L$-Lipschitz loss in $w$ on the probability simplex. For any comparator expert $j$,
+\begin{equation}
+\begin{aligned}
+\sum_{t=0}^{T-1}\bigl(\ell_t(w_t)-\ell_t(e_j)\bigr)
+&\le \sum_{t=0}^{T-1}\bigl(\ell_t(\widehat w_t)-\ell_t(e_j)\bigr)\\
+&\quad+L\sum_{t=0}^{T-1}\lVert w_t-\widehat w_t\rVert .
+\end{aligned}
+\label{eq:deployed}
+\end{equation}
+If one exponential-weight update changes the weight vector by at most $\rho$ in Euclidean norm, then $\lVert w_t-\widehat w_t\rVert\le(d-1)\rho$, so the second term is bounded by $TL(d-1)\rho$.
+\end{proposition}
+\begin{proof}
+Subtract and add $\ell_t(\widehat w_t)$ in each term and apply the Lipschitz inequality. The two recursions share all loss increments older than $t-d$; between them lie at most $d-1$ increments, each moving the weights by at most $\rho$.
+\end{proof}
+
+Thus a bound for the arrival-indexed recursion controls the deployed rule only up to a drift term that grows with the delay. For $d=1$ the gap vanishes by construction, which is exactly the daily protocol. For the hourly-delayed protocol $d=24$ and the two-expert bounded update, each admissible block changes the log-odds by at most $\eta$ and the weights by at most $\eta/4$, so the proposition makes the extra term explicit rather than claiming it away. The supplement's applicability table records the same status for each empirical rule.
+
+\subsection{What the Theorem Does Not Prove}
+The theorem does not establish a raw-MSE bound. Raw squared errors need not lie in $[0,1]$, and the all-expert Hedge and Fixed Share implementations use scaled but unbounded losses; Proposition~\ref{prop:surrogate} states the additional ceiling condition under which a transformed-loss guarantee would imply a raw-loss one. Nor does \eqref{eq:regret} prove tracking regret for Fixed Share, dynamic regret against a switching sequence, or proximity to the per-origin oracle. The ex-post best-single-expert reference attains the minimum per-origin single-expert loss and is not a lower bound for mixtures, for which error cancellation can produce smaller squared error than any member. Finally, the arrival-indexed theorem does not cover deployed regret when $d>1$ beyond the drift decomposition of Proposition~\ref{prop:deployed}. The formal result certifies the stated inequality and nothing beyond it.
+
+\section{Experimental Design}
+\subsection{Data, Splits, and Repetitions}
+The price experiments use NP, PJM, BE, FR, and DE from the open electricity-price forecasting benchmark~\cite{lago2021forecasting}. Each series contains hourly prices and two exogenous forecast covariates. Inputs span 168 hours and targets 24 hours. Channels are standardized using training-segment statistics. The chronological train/validation/test proportions are 0.70/0.10/0.20 without shuffling, giving 10{,}446 hourly and 436 daily test origins per market. The five seeds are $\{2021,42,3407,7,12345\}$; they quantify neural-expert training variation and are paired across methods, not treated as independent time series.
+
+The three non-price series of Section~VII-G use a 60/10/30 chronological split and a seven-expert pool. The split fractions differ from the price benchmark because the archive series have different lengths and because those experiments were designed as a separate external-validity check. We therefore compare protocol contrasts within each dataset and do not interpret the cross-dataset difference in absolute MSE levels as a domain effect. The supplement reports split sizes and the validation-to-test anchor audit.
+
+The expert pool contains 21 forecasters and is frozen after training. All implementable aggregation rules see the same cached forecasts. The static-router grid, feature definitions, and expert fits were fixed before the causal protocols were evaluated. Persistence, the cross-domain experiments, the ridge-adaptation diagnostics, and the v4 diagnostics below were added as explicitly labelled exploratory or robustness analyses; the primary family is defined in Section~VI-C.
+
+\subsection{Tuning and Evaluation}
+Every hyperparameter is selected on validation origins with the same stride and feedback delay as the corresponding test protocol. The test target is never used for selection. At each daily origin, all 21 expert forecasts are available before aggregation. Online updates at origin $t$ use origin $t-1$ in the daily protocol and origin $t-24$ in the hourly-delayed protocol. For the all-expert rules and persistence, warmup uses uniform weights; the two-expert arm starts from its initial prior. Base forecasters are not updated, so the estimand is the incremental value of an aggregation policy conditional on a frozen expert pool.
+
+The primary endpoint is per-origin MSE averaged over the 24 output hours, then over origins and five seeds. MAE is secondary. We report raw MSE per market because scale differs substantially across markets. For cross-market summaries, each method's MSE is also expressed relative to LEAR within the same market and seed before averaging. The ex-post best-single-expert reference is excluded from implementable-method rankings.
+
+Three granularities of tuning need to be kept apart. Primary results use the frozen grids listed in the supplement. The validation-sensitivity diagnostic evaluates the anchored online stage on an extended grid $\eta\in\{0,0.25,0.5,1,2,5,10,20,50,100\}$ with the same initial weights, and reports validation surfaces for all 50 market--seed--protocol units without changing any selected primary configuration. The daily-recalibrated LEAR comparator refits the ridge autoregression on an expanding window at each daily test origin, with feature moments and target centering fixed at their training-segment values; its penalty and all other settings are the same as the static LEAR arm. This comparator is a deployment-realism check for the fixed-LEAR reference, not a replacement primary endpoint.
+
+\subsection{Uncertainty, Multiple Comparisons, and Mechanism Diagnostics}
+Paired 95\% moving-block percentile bootstrap intervals are computed for differences in per-origin squared error. Seeds remain paired at each origin. Primary intervals draw 10{,}000 replicates with block lengths of seven daily origins or 168 hourly origins. We also recompute the four main comparisons with block lengths $\{3,7,14,28\}$ for daily origins and $\{72,168,336,672\}$ for hourly origins, using 4{,}000 draws. Intervals describe temporal resampling variability conditional on these five related tasks and the fitted experts; they do not establish domain-level generality.
+
+The pre-specified primary family contains the ten tests of static ASOR against LEAR, one per market and protocol. Two-sided bootstrap $p$-values are Holm-adjusted within this family. The Fixed Share--LEAR family is reported with the same correction as a secondary family. All remaining intervals, including persistence, Hedge, the online stage, cross-domain contrasts, the delay scan, and adaptation diagnostics, are reported as exploratory and are not used to support confirmatory significance claims.
+
+Mechanism diagnostics include effective expert count $N_{\mathrm{eff},t}=1/\sum_iw_{t,i}^2$, mean maximum weight, leader identity and switching rate, LEAR's leader fraction, agreement with persistence, and the anchored router's mean online weight. The v4 additions are: (i) seed dispersion, the minimum and maximum seed-level MSE for each method--market--protocol cell; (ii) a taxonomy of the 50 online-stage selections into static, frozen-mixture, and online classes, with an identity check between ASOR static and ASOR online outputs; (iii) numerical-stability summaries of Hedge weights and of the scaled-loss products $\eta\ell/c$ that drive the update; (iv) a router-precondition check that ranks 21 experts by the router's predicted relative error and by realised test error within each origin (mean Spearman correlation and top-1 containment in the realised top three); and (v) a validation sensitivity and bounded-transform summary for the two-expert arm.
+
+\subsection{Exogenous-Input Audit and Implementation Verification}
+The inherited price pipeline constructs each window from the 168 rows ending at the forecast origin; the 24 target hours start one row later. Its two exogenous columns are day-ahead system load and generation or wind forecasts. A layout audit records the raw column names and verifies on actual files that no target row lies inside an input window and that consecutive windows overlap only in input history, never in target rows. This check covers availability of the inherited covariates; it does not model publication revisions or missing releases.
+
+Unit tests perturb current and future labels and require the current prediction to remain unchanged. They verify that a newly arrived block is used at its first eligible origin, that two-expert updates honour delay, and that persistence averages experts during warmup. A regression test confirms that, at $d=1$, both the all-expert and anchored delayed updaters coincide with their ordinary prequential counterparts. The analysis script reconstructs every exported metric from saved per-origin squared and absolute errors, checks exact origin counts and all 50 configuration blocks, and verifies target alignment across seeds.
+
+\subsection{Additional Experiments and Audits}
+\emph{Fixed-cadence delay scan.} The daily geometry ($\Delta=24$, no overlap) is held fixed while the update lag $d$ runs over $\{1,2,3,5,7,14,24\}$. For each lag, Hedge and Fixed Share hyperparameters are re-selected on validation origins under that lag, and the anchor, scale, LEAR and static ASOR are unchanged from the primary run. The scan comprises $5$ markets $\times$ $5$ seeds $\times$ $7$ lags.
+
+\emph{Validation power and numerical behaviour.} The extended validation grid above yields a per-configuration surface. We summarise how many candidates improve validation MSE over the no-update anchor by more than $0.1\%$ and $1\%$, the best achievable validation gain, and the distribution of $b$ and $\eta b$. For Hedge we record the quantiles of $\eta\ell/c$, the fraction of weights below $10^{-3}$, and the effective expert count.
+
+\emph{Adaptation with linear backbones.} Two diagnostics update model parameters rather than mixture weights, one on the three non-price series (ridge on 168-lag windows) and one on the five price markets (ridge on standardized price lags plus calendar indicators). Each performs one unprojected gradient step per arrived label block. The step size and ridge penalty are chosen on validation origins under the same stride and delay; the price diagnostic is directly comparable with the fixed-LEAR anchor and with the fixed-pool frozen-ridge result.
+
+\emph{Anchor audit.} For each non-price series, protocol, and seed, we rank all seven experts by validation MSE and by test MSE. The selection rule is the validation rank. Reporting the selected expert's test regret and rank shift shows whether validation-to-test drift, rather than routing itself, explains the external-validity result.
+
+\section{Results}
+\input{results_text_v4}
+
+\section{Discussion}
+\subsection{Information Streams and Attribution}
+The experiments separate computation from timing. A static router uses only current input features and stored validation information; an online aggregator also uses delayed outcomes. Because both see the same expert forecasts, any difference can be traced to those information streams while backbone training is held fixed. The ex-post best-single-expert reference uses current outcomes and belongs to a different information class. Treating its gap to a causal rule as achievable online gain would violate Definition~\ref{def:causal}; it also is not a lower bound for convex mixtures, because cancelling errors can outperform every member.
+
+The results also show why architectural complexity alone is a weak guide to validation. Sparse routing, anchoring, bounded-loss adaptation, and Fixed Share can be enabled independently, and their composition can be neutral or harmful even when each component is plausible. A useful design puts explicit no-routing and no-update candidates in validation, together with a simple recency comparator.
+
+\subsection{Why Delayed Feedback Degrades Fixed Share}
+Fixed Share assumes that the best expert exhibits temporal persistence. In volatile series such as electricity prices or traffic, an expert can dominate the most recently arrived block because of a transient regime: a price spike, a wind-forecast error, or a traffic accident. By the time that block is usable, the regime may have shifted. The share term keeps a floor of probability on every expert, but the bulk of the mass remains attached to a winner chosen under stale conditions, and the leader-switch rate in Fig.~\ref{fig:aggregation-diagnostics} shows how slowly that attachment adjusts. Static routing instead conditions on the current input window and never reads a delayed outcome, so it is unaffected by the age of feedback. The fixed-cadence delay scan supports this reading: holding the daily schedule fixed, increasing only the age of admissible blocks raises the mean relative MSE of Fixed Share from near zero to about nine percent, while the static router stays put. The mechanism is consistent with the data but not separately identified by them; a factorial design that varies expert persistence and regime-switch frequency would be needed to isolate it.
+
+\subsection{Why Validation Often Declines to Update}
+A second-stage online rule starts from a router that already conditions on current features. Its update signal is the difference between two bounded transformed losses evaluated on a block that is at least one cadence old. Three features of the present data reduce that signal. The bounded transform maps both experts close to one when the block's losses are large relative to the validation scale, compressing the gap. The transformed weights respond to cumulative differences, so a single quiet day can outweigh a decisive spike day. And validation MSE contains temporal noise at the same scale as the modest gains that the second stage could offer. The extended-grid diagnostics are consistent with this account: across 25 hourly-delayed configurations the best candidate in a 30-point grid improves validation MSE by at most 0.07 percent, and the bounded transform preserves discrimination on average. The selection of no update is therefore better described as a rational response to low second-stage signal than as an artifact of a coarse grid, although residual power limits remain.
+
+\subsection{Validation-Selected Anchors Under Drift}
+The non-price experiments expose a different failure mode. In these series the anchored router sets its gate amplitude to zero, so the pipeline reduces to selecting the expert with the lowest validation MSE. On Traffic and on block-aligned Weather, that rule often chooses the MLP, which then loses to ridge autoregression on the test segment by up to roughly forty percent in relative MSE for individual seeds. Validation ranking is therefore not a stable proxy for test ranking when the validation and test segments differ in their local dynamics. A pooled or recency-weighted validation window, or an explicit regret check against a slowly adapting linear anchor, would be a more robust selection rule. We did not adopt one after seeing these outcomes; doing so before test inspection is the appropriate next step.
+
+\subsection{Relation to Delay-Aware Adaptation}
+These findings leave intact the evidence for DSOF, PROCEED, PADRE, DynaME, and Dynamic TMoE. Those systems change model state, retrieve historical regimes, anticipate drift, or evolve experts; the present study freezes the expert pool. A weak online mixture over frozen experts says little about representation adaptation. It does show that a forecaster cannot be judged deployment-ready merely because its update is written in prequential form: the arrival time of the complete target belongs in both the code and the comparator~\cite{lau2025dsof,zhao2025proceed,li2026padre,hong2026dyname,zhu2026dynamictmoe}.
+
+The parameter-adaptation diagnostics delimit this reading. On Traffic a delay of 24 origins still allows a reduction near ten percent when parameters, not weights, are updated, whereas on the price markets the same ridge diagnostic changes MSE between about minus three and plus seven percent depending on market and cadence. Parameter updates can therefore survive delayed feedback, but their value depends on the series and on the backbone, and is not a generic remedy. A factorial comparison of frozen-pool aggregation, parameter adaptation, periodic retrieval, and drift anticipation under one delayed-feedback harness remains the natural next step, ideally with official implementations, common backbones, matched computation budgets, and unseen-domain tests.
+
+\subsection{Design Guidance}
+A deployment pipeline should log forecast issue time, target completion time, update time, and the labels consumed by each update. Tuning should use the same cadence as deployment, initial weights should be stated explicitly before any test label is available, and any regret claim should name its loss, transformation, and comparator. Static experts, static combinations, and last-winner persistence are cheap baselines that often decide whether a more elaborate gate is worth its cost. Validation should include an explicit no-update candidate, and a flat validation surface should be read as evidence that the added adaptivity has not earned its complexity.
+
+\subsection{Open Questions}
+Four problems follow directly from the boundaries of this study. A delay-dependent regret theory would replace the drift decomposition of Proposition~\ref{prop:deployed} with bounds that depend on the horizon and cadence explicitly. Partial feedback is the realistic case in many markets: only a prefix of each target block is observed when the next origin arrives, so a filtration that admits prefixes would let a rule use partial information while respecting availability and would require a corresponding budgeted analysis. Routing and aggregation use different information sources, and it remains open how their relative value scales with drift rate, feedback delay, and the informativeness of current features. Abstention from updating is itself a decision problem: under overlapping dependent evaluations, the sample complexity of deciding whether an update helps is a question in its own right, and the validation-power diagnostics here are only a first empirical probe.
+
+\section{Limitations and Threats to Validity}
+The five electricity-price markets are related tasks with a shared benchmark and preprocessing pipeline, and the three non-price series use a reduced seven-expert pool with a different split fraction (60/10/30 rather than 70/10/20). Together they support domain-specific findings and do not establish a universal ranking: the daily gain of the anchored router did not replicate outside electricity prices. Five seeds capture training variation, not independent datasets. Frozen experts exclude representation-level adaptation, so the results depend on the quality and diversity of the inherited pool; the parameter-adaptation diagnostics show that parameter updates can reduce error substantially on Traffic but little on the price markets. The shared neural training budget was not optimized separately for each architecture, which may affect the expert ranking, and one custom expert carries a legacy label that does not fully describe its implemented form; the supplement states these implementations explicitly.
+
+Statistical evidence is limited in several ways. The primary family contains ten tests across two protocols and five related markets; after Holm correction only two remain significant. The other intervals, including the delay scan, the cross-domain contrasts, and the adaptation diagnostics, are exploratory and subject to selection effects from the order in which questions arose. Moving-block intervals describe temporal variability conditional on these fitted models and resampling block lengths; they are not independent-market confidence intervals. The extended validation grid reduces, but does not eliminate, concern that the frequent selection of no update reflects limited power rather than absence of signal.
+
+The two protocols do not exhaust real deployment. Exogenous-variable publication delays, revisions, missing labels, asynchronous market calendars, and varying horizons can impose additional lags. The exogenous audit verifies window layout and column semantics for the inherited data; it does not test release-time uncertainty or revisions. Daily origins avoid overlapping targets but discard intra-day revisions; hourly origins retain them but create dependent outcomes. The delay scan holds the horizon and geometry fixed at 24 hours and daily origins, so its conclusions do not cover varying horizons or fractional lags.
+
+The study evaluates aggregation mechanisms and does not introduce a new forecasting architecture. The five window statistics are heuristic inputs to a learned router; they do not constitute a spectral theory of model selection. TimeFuse-lite is a partial reference rather than a competitive learned-fusion baseline, and the official implementations of recent delay-aware systems were not run. The Lean~4 development verifies one bounded-loss static-comparator inequality; it does not certify raw-MSE regret, tracking regret, or the deployed-rule translation. Claims of state-of-the-art accuracy would require same-budget official baselines and broader cross-domain coverage than the three additional series examined here.
+
+\section{Conclusion}
+We have treated adaptive forecast combination as a problem of information timing and compared the main weighting mechanisms on identical frozen forecasts. The experiments show that the value of conditional routing and online weighting depends on when complete targets arrive: a static router gives a modest daily improvement, an added online stage rarely changes it, and delaying feedback degrades Fixed Share and last-winner persistence while leaving static routing untouched. The fixed-cadence delay scan attributes part of the hourly contrast to feedback age alone. The Lean~4 proof closes one bounded-loss static-comparator case, and the accompanying propositions state where that guarantee stops. For practice, the results argue for recording arrival times, tuning under the deployment cadence, validating the informativeness of feedback before adding an update rule, and keeping static and recency baselines in the comparison.
+
+\section*{Data and Code Availability}
+The five electricity-price series are the public benchmark described in~\cite{lago2021forecasting,weron2014electricity}, and ETTm1, Weather, and Traffic are distributed with the long-horizon forecasting archive~\cite{zhou2021informer,wu2021autoformer}. Scripts, frozen protocol definitions, derived result tables, figure source data, per-origin diagnostics, Lean~4 sources, compilation logs, and axiom audits are available at \url{https://github.com/mmcqinyong-github/STOG-v4/tree/main/stog_v4}. The Lean~4 sources are also at \url{https://github.com/mmcqinyong-github/STOG-lean4-v4}.
+
+\section*{Acknowledgments}
+The authors thank the maintainers of the open electricity-price forecasting benchmark and the long-horizon forecasting archive for making the data available. During the preparation of this work, the authors used Kimi (K3) and WorkBuddy for language editing and \LaTeX{} formatting of Sections~I--VII and the Supplementary Material. The authors reviewed and edited all content and take full responsibility for the publication.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references_v4}
+
+\end{document}
